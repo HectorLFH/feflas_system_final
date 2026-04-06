@@ -1,0 +1,13 @@
+features:
+  - php 8.2
+  - mysql
+
+nginx:
+  root: public_html/public
+  fastcgi: on
+  locations:
+    - match: /
+      try_files: $uri $uri/ /index.php$is_args$args
+
+commands:
+  - composer install --no-dev --optimize-autoloader
